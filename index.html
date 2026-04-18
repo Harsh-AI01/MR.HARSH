@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Abhi P.S.P — Observer System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&family=Cinzel:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- NOISE -->
+<div id="noise"></div>
+
+<!-- ████  INTRO  ████ -->
+<div id="intro">
+  <div class="intro-bg" id="intro-bg"></div>
+  <canvas id="rain-cv"></canvas>
+  <div class="intro-vignette"></div>
+  <div id="intro-ptcl"></div>
+
+  <div class="intro-corner tl">
+    <span>SYS://OBSERVER</span><div class="cl"></div>
+  </div>
+  <div class="intro-corner br">
+    <div class="cl"></div><span>IDENTITY ACTIVE</span>
+  </div>
+
+  <div class="intro-center">
+    <div class="intro-tag" id="itag">— personal record system —</div>
+    <div class="intro-lines">
+      <div class="il" id="il1">Some people chase life. <em>Some try to control it.</em></div>
+      <div class="il" id="il2">I chose to observe.</div>
+      <div class="il sm" id="il3">I made mistakes. I lost focus. I learned the hard way.</div>
+      <div class="il bold" id="il4">But I am not done.</div>
+      <div class="il final" id="il5">This is not a story.</div>
+      <div class="il final gold" id="il6">This is a system.</div>
+    </div>
+    <div class="intro-enter" id="ienter">
+      <button id="enter-btn">
+        <span class="eb-icon">▸</span>
+        <span class="eb-txt">Enter System</span>
+        <div class="eb-border"></div>
+      </button>
+      <p class="intro-id">Abhi P.S.P &nbsp;·&nbsp; I observe. I learn. I evolve.</p>
+    </div>
+  </div>
+
+  <div class="intro-prog"><div id="intro-fill"></div></div>
+</div>
+
+<!-- ████  SITE  ████ -->
+<div id="site" class="site-off">
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-logo">
+      <div class="nl-gem"></div>
+      <span class="nl-name">Abhi P.S.P</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home"       class="nv active" data-s="home">Home</a>
+      <a href="#logs"       class="nv" data-s="logs">Logs</a>
+      <a href="#soundscape" class="nv" data-s="soundscape">Soundscape</a>
+      <a href="#about"      class="nv" data-s="about">About</a>
+      <a href="#feedback"   class="nv" data-s="feedback">Feedback</a>
+    </div>
+    <div class="nav-acts">
+      <button id="search-btn" class="nav-ico" title="Search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SEARCH -->
+  <div id="search-bar" class="search-bar">
+    <div class="sb-inner">
+      <input id="search-input" type="text" placeholder="Search logs…" autocomplete="off"/>
+      <button id="search-x">✕</button>
+    </div>
+  </div>
+
+  <!-- ══ HOME ══ -->
+  <section id="home" class="s-home">
+    <div class="home-bg" id="home-bg"></div>
+    <div class="home-ov"></div>
+    <canvas id="home-cv"></canvas>
+    <div class="home-body">
+      <p class="eye rv" data-d="0">Personal System · Est. Now</p>
+      <h1 class="home-name rv" data-d="100">Abhi P.S.P</h1>
+      <div class="home-tag-wrap rv" data-d="200">
+        <div class="home-rule"></div>
+        <p class="home-tagline">I observe. I learn. I evolve.</p>
+        <div class="home-rule"></div>
+      </div>
+      <p class="home-desc rv" data-d="300">
+        This is not a portfolio. Not a journal.<br/>
+        It is a system — of moments, failures, and quiet growth.
+      </p>
+      <div class="home-btns rv" data-d="400">
+        <a href="#logs" class="btn-g">View Logs</a>
+        <a href="#about" class="btn-o">About</a>
+      </div>
+      <div class="home-stats rv" data-d="500">
+        <div class="hs"><span class="hs-n" id="hs-count">0</span><span class="hs-l">Experience Logs</span></div>
+        <div class="hs-sep"></div>
+        <div class="hs"><span class="hs-n">7</span><span class="hs-l">Phases Documented</span></div>
+        <div class="hs-sep"></div>
+        <div class="hs"><span class="hs-n">∞</span><span class="hs-l">Ongoing Learning</span></div>
+      </div>
+    </div>
+    <div class="home-scroll-hint">
+      <span>scroll</span>
+      <div class="sh-line"></div>
+    </div>
+  </section>
+
+  <!-- ══ LOGS ══ -->
+  <section id="logs" class="s-logs">
+    <div class="sec-head rv">
+      <p class="eye">Archive</p>
+      <h2 class="sec-title">Experience Logs</h2>
+      <p class="sec-sub">Every entry is a moment worth documenting.</p>
+    </div>
+    <div class="filter-wrap rv">
+      <div id="filter-pills" class="filter-pills">
+        <button class="fp active" data-f="all">All</button>
+        <button class="fp" data-f="discipline">Discipline</button>
+        <button class="fp" data-f="reality">Reality</button>
+        <button class="fp" data-f="growth">Growth</button>
+        <button class="fp" data-f="conflict">Conflict</button>
+        <button class="fp" data-f="reflection">Reflection</button>
+        <button class="fp" data-f="awareness">Awareness</button>
+      </div>
+      <span id="log-count" class="log-count"></span>
+    </div>
+    <div id="logs-grid" class="logs-grid"></div>
+  </section>
+
+  <!-- ══ SOUNDSCAPE ══ -->
+  <section id="soundscape" class="s-sound">
+    <div class="sound-bg" id="sound-bg"></div>
+    <div class="sound-ov"></div>
+    <div class="sound-inner rv">
+      <p class="eye">Atmosphere</p>
+      <h2 class="sec-title">Soundscape</h2>
+      <p class="sec-sub">Each log carries its own sonic layer. Choose a mood.</p>
+      <div id="sound-grid" class="sound-grid"></div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about" class="s-about">
+    <div class="about-bg" id="about-bg"></div>
+    <div class="about-ov"></div>
+    <div class="about-inner">
+      <div class="about-left rv">
+        <p class="eye">Identity</p>
+        <h2 class="sec-title">The Observer</h2>
+        <blockquote class="about-quote">
+          <span class="bq-mark">"</span>
+          <p>I do not claim to have answers.<br/>I have observations.</p>
+        </blockquote>
+        <div class="about-txt">
+          <p>Every failure, every missed deadline, every wrong turn — these are not scars. They are data points recorded in this system.</p>
+          <p>This exists to document the process of becoming — not the destination, but the quiet work between decisions.</p>
+          <p><em>Anonymous by design. Present by intention. Evolving without permission.</em></p>
+        </div>
+        <div class="about-sig">
+          <div class="sig-l"></div>
+          <span>Abhi P.S.P</span>
+        </div>
+      </div>
+      <div class="about-right rv" data-d="150">
+        <div class="aimg-stack">
+          <div class="aimg ai1" id="ai1"></div>
+          <div class="aimg ai2" id="ai2"></div>
+          <div class="aimg-badge"><span class="aib-dot"></span><span>Active System</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FEEDBACK ══ -->
+  <section id="feedback" class="s-feedback">
+    <div class="fb-inner rv">
+      <p class="eye">Connect</p>
+      <h2 class="sec-title">Leave a Note</h2>
+      <p class="sec-sub">Anonymous messages welcome. All stored locally.</p>
+      <div class="fb-layout">
+        <div class="fb-form">
+          <div class="ff-row">
+            <label class="ff-label">Name (optional)</label>
+            <input type="text" id="fb-name" class="ff-input" placeholder="Anonymous"/>
+          </div>
+          <div class="ff-row">
+            <label class="ff-label">Message</label>
+            <textarea id="fb-msg" class="ff-input ff-ta" placeholder="Write your thought…" rows="4"></textarea>
+          </div>
+          <button id="fb-submit" class="btn-g">Send Note</button>
+        </div>
+        <div class="fb-list" id="fb-list">
+          <p class="fb-empty" id="fb-empty">No notes yet. Be the first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="ft-top">
+      <span class="ft-logo">◆ Abhi P.S.P</span>
+      <span class="ft-tag">I observe. I learn. I evolve.</span>
+      <span class="ft-hint">Ctrl+Shift+O → Admin</span>
+    </div>
+    <div class="ft-bot">
+      <span>Observer System · Personal</span>
+      <span>Built with intent.</span>
+    </div>
+  </footer>
+
+</div><!-- /#site -->
+
+<!-- ████  LOG MODAL  ████ -->
+<div id="log-modal" class="log-modal">
+  <div id="modal-ov" class="modal-ov"></div>
+  <div class="modal-shell" id="modal-shell">
+    <div class="modal-prog" id="modal-prog"></div>
+    <button class="modal-close" id="modal-close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ████  ADMIN  ████ -->
+<div id="admin" class="admin hidden">
+  <div class="adm-veil" id="adm-veil"></div>
+  <div class="adm-shell">
+    <div class="adm-hd">
+      <div class="adm-hdl"><span class="adm-gem">◆</span><span class="adm-title">System Admin</span></div>
+      <button id="adm-close">✕</button>
+    </div>
+
+    <!-- Auth -->
+    <div id="adm-auth" class="adm-section">
+      <div class="auth-ico">◈</div>
+      <p class="auth-lbl">Authentication Required</p>
+      <input type="password" id="adm-pass" class="ai" placeholder="Passphrase…"/>
+      <button id="adm-login" class="btn-g full mt">Authenticate</button>
+      <p class="auth-hint">Default: <code>abhi2024</code></p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="adm-dash" class="adm-section hidden">
+      <div class="adm-tabs">
+        <button class="at active" data-t="create">✦ New Log</button>
+        <button class="at" data-t="manage">✦ Manage</button>
+        <button class="at" data-t="settings">✦ Settings</button>
+      </div>
+
+      <!-- CREATE -->
+      <div class="ap active" id="ap-create">
+        <div class="af2"><div class="af-f"><label class="al">Title</label><input type="text" id="f-title" class="ai" placeholder="Log title…"/></div><div class="af-f"><label class="al">Date</label><input type="date" id="f-date" class="ai"/></div></div>
+        <div class="af2"><div class="af-f"><label class="al">Tags (comma separated)</label><input type="text" id="f-tags" class="ai" placeholder="growth, reflection…"/></div><div class="af-f"><label class="al">Type</label><select id="f-type" class="ai"><option value="text">Text</option><option value="video">Video</option><option value="mixed">Mixed</option></select></div></div>
+        <div class="af-f"><label class="al">Thumbnail URL</label><input type="text" id="f-thumb" class="ai" placeholder="https://…" oninput="previewThumb(this.value)"/></div>
+        <div id="thumb-preview" class="thumb-preview hidden"></div>
+        <div class="af2"><div class="af-f"><label class="al">Mood Image 1</label><input type="text" id="f-m1" class="ai" placeholder="https://…"/></div><div class="af-f"><label class="al">Mood Image 2</label><input type="text" id="f-m2" class="ai" placeholder="https://…"/></div></div>
+        <div class="af-f"><label class="al">Mood Image 3</label><input type="text" id="f-m3" class="ai" placeholder="https://…"/></div>
+        <div class="af2"><div class="af-f"><label class="al">Soundtrack Title</label><input type="text" id="f-stitle" class="ai" placeholder="Playlist name…"/></div><div class="af-f"><label class="al">Spotify Embed URL</label><input type="text" id="f-slink" class="ai" placeholder="https://open.spotify.com/embed/…"/></div></div>
+
+        <div class="blocks-hd">
+          <span class="al">Content Blocks</span>
+          <div class="blk-btns">
+            <button class="btn-o sm" onclick="addBlock('text')">+ Text</button>
+            <button class="btn-o sm" onclick="addBlock('image')">+ Image</button>
+            <button class="btn-o sm" onclick="addBlock('video')">+ Video</button>
+          </div>
+        </div>
+        <div id="blocks-list"></div>
+
+        <button class="preview-tog" id="prev-tog">▸ Live Preview</button>
+        <div id="adm-preview" class="adm-preview hidden"></div>
+
+        <div class="adm-save-row">
+          <label class="autosave-chk"><input type="checkbox" id="autosave-chk"/> Auto-save draft</label>
+          <button id="save-btn" class="btn-g">Save Log</button>
+        </div>
+      </div>
+
+      <!-- MANAGE -->
+      <div class="ap hidden" id="ap-manage">
+        <div id="manage-list" class="manage-list"></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="ap hidden" id="ap-settings">
+        <div class="setting-item">
+          <span class="al">Clear all logs (reset to defaults)</span>
+          <button class="btn-danger" id="reset-logs">Reset Logs</button>
+        </div>
+        <div class="setting-item">
+          <span class="al">Clear all feedback</span>
+          <button class="btn-danger" id="reset-feedback">Clear Feedback</button>
+        </div>
+        <div class="setting-item">
+          <span class="al">Export logs as JSON</span>
+          <button class="btn-o" id="export-logs">Export</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
